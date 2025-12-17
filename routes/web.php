@@ -3,11 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Livewire\Volt\Volt;
-use App\Http\Controllers\SolFichaExamenController;
 use App\Http\Controllers\SolicitudesEspecialesController;
 
-// 🔹 Ruta raíz: abre directamente el index de SolFichaExamen
-Route::get('/', [SolFichaExamenController::class, 'index'])->name('home');
+
+Route::get('/', [SolicitudesEspecialesController::class, 'index'])->name('home');
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
@@ -31,10 +30,8 @@ Route::middleware(['auth'])->group(function () {
         )
         ->name('two-factor.show');
 
-    // 🔹 Recurso para SolFichaExamen
-    Route::resource('sol_fichas_examens', SolFichaExamenController::class);
+    
 
-    // 🔹 (Si quieres conservar este otro controlador también)
     Route::resource('solicitudes_ex_especiales', SolicitudesEspecialesController::class);
 });
 
